@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>project AYUSH </title>
+<!--
+
+Template 2086 Multi Color
+
+http://www.tooplate.com/view/2086-multi-color
+
+-->
+    <!-- load stylesheets -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400">  
+    <!-- Google web font "Open Sans" -->
+    <link rel="stylesheet" href="font-awesome-4.5.0/css/font-awesome.min.css">                
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">                                      
+    <!-- Bootstrap style -->
+    <link rel="stylesheet" href="css/hero-slider-style.css">                              
+    <!-- Hero slider style (https://codyhouse.co/gem/hero-slider/) -->
+    <link rel="stylesheet" href="css/magnific-popup.css">                                 
+    <!-- Magnific popup style (http://dimsemenov.com/plugins/magnific-popup/) -->
+    <link rel="stylesheet" href="css/tooplate-style.css">
+    <link rel="stylesheet" href="css/templatemo-style.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="css/picture-of-day.css">
+
+    <style>
+        #tm-section-5 {
+            background-color: #4CAF50 !important;
+        }
+        
+        #tm-section-5 .tm-section-title-2,
+        #tm-section-5 .tm-section-subtitle-2,
+        #tm-section-5 .tm-color-primary {
+            color: #ffffff !important;
+        }
+        
+        #tm-section-5 .tm-media-text-bg {
+            background-color: rgba(76, 175, 80, 0.9) !important;
+        }
+        
+        #tm-section-5 .tm-media-text-bg h3,
+        #tm-section-5 .tm-media-text-bg p {
+            color: #ffffff !important;
+        }
+    </style>
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+          <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+          <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+          <![endif]-->
+
+    <!-- Add jQuery and Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    
+    <!-- Add custom search script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.querySelector('.tm-search-btn');
+            const galleryOne = document.querySelector('.gallery-one');
+            const galleryTwo = document.querySelector('.gallery-two');
+
+            // Store original content
+            const originalGalleryOne = galleryOne.innerHTML;
+            const originalGalleryTwo = galleryTwo.innerHTML;
+
+            function showAllItems() {
+                galleryOne.innerHTML = originalGalleryOne;
+                galleryTwo.innerHTML = originalGalleryTwo;
+            }
+
+            function searchItems(searchTerm) {
+                // Reset zoom and transform
+                document.body.style.zoom = "1";
+                document.body.style.transform = "none";
+
+                // Convert search term to lowercase for case-insensitive search
+                searchTerm = searchTerm.toLowerCase();
+
+                // Get all grid items
+                const allItems = document.querySelectorAll('.grid-item');
+                
+                // Show/hide items based on search term
+                allItems.forEach(item => {
+                    const title = item.querySelector('.tm-figure-title')?.textContent.toLowerCase() || '';
+                    const description = item.querySelector('.tm-figure-description')?.textContent.toLowerCase() || '';
+                    const category = item.querySelector('.tm-figure-category')?.textContent.toLowerCase() || '';
+                    const artist = item.querySelector('.tm-figure-artist')?.textContent.toLowerCase() || '';
+
+                    if (title.includes(searchTerm) || 
+                        description.includes(searchTerm) || 
+                        category.includes(searchTerm) || 
+                        artist.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // Show the first section that has visible items
+                const galleryOneItems = galleryOne.querySelectorAll('.grid-item');
+                const galleryTwoItems = galleryTwo.querySelectorAll('.grid-item');
+                
+                const hasVisibleItemsOne = Array.from(galleryOneItems).some(item => item.style.display !== 'none');
+                const hasVisibleItemsTwo = Array.from(galleryTwoItems).some(item => item.style.display !== 'none');
+
+                // Switch to the appropriate section
+                if (hasVisibleItemsOne) {
+                    document.querySelector('.cd-hero-slider li:nth-child(1)').classList.add('selected');
+                    document.querySelector('.cd-hero-slider li:nth-child(2)').classList.remove('selected');
+                } else if (hasVisibleItemsTwo) {
+                    document.querySelector('.cd-hero-slider li:nth-child(1)').classList.remove('selected');
+                    document.querySelector('.cd-hero-slider li:nth-child(2)').classList.add('selected');
+                }
+            }
+
+            // Add event listener for search input
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.trim();
+                if (searchTerm === '') {
+                    showAllItems();
+                } else {
+                    searchItems(searchTerm);
+                }
+            });
+
+            // Add event listener for search button
+            searchBtn.addEventListener('click', function() {
+                searchInput.value = '';
+                showAllItems();
+            });
+
+            // Prevent zoom on focus
+            searchInput.addEventListener('focus', function() {
+                document.body.style.zoom = "1";
+                document.body.style.transform = "none";
+            });
+
+            // Prevent zoom on input
+            searchInput.addEventListener('input', function() {
+                document.body.style.zoom = "1";
+                document.body.style.transform = "none";
+            });
+        });
+    </script>
+</head>
+
+    <body>
+        
+        <!-- Content -->
+        <div class="cd-hero">
+
+            <!-- Navigation -->        
+            <div class="cd-slider-nav">
+                <nav class="navbar">
+                    <div class="tm-navbar-bg">
+                        
+                        <a class="navbar-brand text-uppercase" href="#"><i class="fa fa-gears tm-brand-icon"></i>Art Gallery</a>
+
+                        <button class="navbar-toggler hidden-lg-up" type="button" data-toggle="collapse" data-target="#tmNavbar">
+                            &#9776;
+                        </button>
+                        <div class="collapse navbar-toggleable-md text-xs-center text-uppercase tm-navbar" id="tmNavbar">
+                            <ul class="nav navbar-nav">
+                                <li class="nav-item active selected">
+                                    <a class="nav-link" href="#0" data-no="1">indian artist <span class="sr-only">(current)</span></a>
+                                </li>                                
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#0" data-no="2"> international artists</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#0" data-no="3">pictures of the day</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#0" data-no="4">About Us</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#0" data-no="5">Keep in touch</a>
+                                </li>
+                            </ul>
+                        </div>                        
+                    </div>
+
+                </nav>
+            </div> 
+
+            <ul class="cd-hero-slider">
+
+                <!-- Page 1 Gallery One -->
+                <li class="selected">                    
+                    <div class="cd-full-width">
+                        <div class="container-fluid js-tm-page-content" data-page-no="1" data-page-type="gallery">
+                            <div class="tm-img-gallery-container">
+                                <div class="tm-img-gallery gallery-one">
+                                <!-- Gallery One pop up connected with JS code below -->                                    
+                                    <div class="tm-img-gallery-info-container">                                    
+                                        <h2 class="tm-text-title tm-gallery-title tm-white"><span class="tm-white">Art gallery</span></h2>
+                                        <p class="tm-text">this website has some of the best art collection display from all of India.</p>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/4b7cdb46a0c98a90c2d0cbfc2a7d911c.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">moustache</h2>
+                                                <p class="tm-figure-description">by: rana kashyab.  A striking Indian sketch that captures tradition and expression in a bold and rustic style.</p>
+                                                <a href="img/4b7cdb46a0c98a90c2d0cbfc2a7d911c.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/81efc39ae68a2e9c358890e2faa4ea66.jpg" alt="Red Sea" class="img-fluid">
+                                            <figcaption>
+                                                <h2>Orange flare</h2>
+                                                <p>By: rudra thapa.</p>
+                                                <a href="img/81efc39ae68a2e9c358890e2faa4ea66.jpg">View more</a>
+                                            </figcaption>
+                                        </figure>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/05101e461eada05c2a96e7960b043003.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">loard Ganesh</h2>
+                                                <p class="tm-figure-description">by: rajat singh.</p>
+                                                <a href="img/05101e461eada05c2a96e7960b043003.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/ad342413b0693e0a672e5d1432473beb.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">Godess</h2>
+                                                <p class="tm-figure-description">by: susmita sen.</p>
+                                                <a href="img/ad342413b0693e0a672e5d1432473beb.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>  
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/73c89f92d477a231726f1cd38847eb60.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">Messenger</h2>
+                                                <p class="tm-figure-description">by: gosh.</p>
+                                                <a href="img/73c89f92d477a231726f1cd38847eb60.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/11.webp" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">dusk</h2>
+                                                <p class="tm-figure-description">Roy.</p>
+                                                <a href="img/11.webp">View more</a>
+                                            </figcaption>
+                                        </figure>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/Nalini-Malani.webp" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title"></h2>
+                                                <p class="tm-figure-description"></p>
+                                                <a href="img/Nalini-Malani.webp">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/ab14.webp" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">void</h2>
+                                                <p class="tm-figure-description"></p>
+                                                <a href="img/ab14.webp">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>   
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/d71b43430c46c09cbdb27f20ee368224.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title"></h2>
+                                                <p class="tm-figure-description"></p>
+                                                <a href="img/d71b43430c46c09cbdb27f20ee368224.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                              
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/images (1).jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title"></h2>
+                                                <p class="tm-figure-description"></p>
+                                                <a href="img/images (1).jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                                          <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/images.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title"></h2>
+                                                <p class="tm-figure-description"></p>
+                                                <a href="img/images.jpg">View more</a>
+                                            </figcaption>
+                                        </figure>
+                                    </div>                              
+                            </div>
+                        </div>                                                    
+                    </div>                    
+                </li>
+
+                <!-- Page 2 Gallery Two -->
+                <li>                    
+                    <div class="cd-full-width">
+                        <div class="container-fluid js-tm-page-content" data-page-no="2" data-page-type="gallery">
+                            <div class="tm-img-gallery-container">
+                                <div class="tm-img-gallery gallery-two">
+                                <!-- Gallery Two pop up connected with JS code below -->
+                                    
+                                    <div class="tm-img-gallery-info-container">                                    
+                                        <h2 class="tm-text-title tm-gallery-title"><span class="tm-white">international</span></h2>
+                                        <p class="tm-text"><span class="tm-white">Some of the best art collection form around the world .</span>
+                                        </p>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/627b5057374e88a59fec3a881d3ec264.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">Dark <span>Evening</span></h2>
+                                                <p class="tm-figure-description">by: Paul Jhon.</p>
+                                                <a href="img/627b5057374e88a59fec3a881d3ec264.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/657435be0b739a9de82444fa384ac867.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">Tallenge Cafe Terrace at Night</h2>
+                                                <p class="tm-figure-description">by: Vincent Van Gogh.</p>
+                                                <a href="img/657435be0b739a9de82444fa384ac867.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/7b422f498c8efaf4209c83f5662384ce.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">Almond <span>blossm</span></h2>
+                                                <p class="tm-figure-description">by: van gogh.</p>
+                                                <a href="img/7b422f498c8efaf4209c83f5662384ce.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/36a8f6906d96d54ae9762a0dc6778a3b.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">great wave off kanagawa</h2>
+                                                <p class="tm-figure-description">by: katsushika hokusai.</p>
+                                                <a href="img/36a8f6906d96d54ae9762a0dc6778a3b.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                             
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/f3aa7fe55aa7035e028260a35158f7f3.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">Albino goldFish</h2>
+                                                <p class="tm-figure-description">Sakamura.</p>
+                                                <a href="img/f3aa7fe55aa7035e028260a35158f7f3.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                                           <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/b5ef77157662609cbdfe66dd6bc3444e.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">Angle Cat</h2>
+                                                <p class="tm-figure-description">By: Miamoto.</p>
+                                                <a href="img/b5ef77157662609cbdfe66dd6bc3444e.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+   
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/xLeonardo-warrior.jpg.pagespeed.ic.zfwqxLfIZs.webp" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">The Warrior</h2>
+                                                <p class="tm-figure-description">by: leonardo da vinci.</p>
+                                                <a href="img/xLeonardo-warrior.jpg.pagespeed.ic.zfwqxLfIZs.webp">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>  
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/45783393c30af81e932f0705f7e913b6.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">David</h2>
+                                                <p class="tm-figure-description">this painting was made during renescance.</p>
+                                                <a href="img/45783393c30af81e932f0705f7e913b6.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>  
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/3e1010e0ca702cebe9225879819f118a.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">blood night</h2>
+                                                <p class="tm-figure-description"></p>
+                                                <a href="img/3e1010e0ca702cebe9225879819f118a.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>  
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/23db9b2f83a343bbaa94ca8a8b69283f.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">Picture <span>Ten</span></h2>
+                                                <p class="tm-figure-description">Maecenas purus sem, lobortis id odio in sapien.</p>
+                                                <a href="img/23db9b2f83a343bbaa94ca8a8b69283f.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>  
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/f7cfff1b6a2188e086c497c832b909cb.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">Picture <span>Eleven</span></h2>
+                                                <p class="tm-figure-description"></p>
+                                                <a href="img/f7cfff1b6a2188e086c497c832b909cb.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>  
+             
+                                </div>                                 
+                            </div>
+                        </div>                      
+                    </div>
+                </li>
+
+                <!-- Page 3 Gallery Three -->
+                <li>
+                    <div class="cd-full-width">
+                        <div class="container-fluid js-tm-page-content" data-page-no="3" data-page-type="gallery">                        
+                            <div class="tm-img-gallery-container">
+                                <div class="tm-img-gallery gallery-three">
+                                <!-- Gallery Two pop up connected with JS code below -->
+                                    
+                                    <div class="tm-img-gallery-info-container">                                    
+                                        <h2 class="tm-text-title tm-gallery-title"><span class="tm-white">Features best picture for the day</span></h2>
+                                        <p class="tm-text"><span class="tm-white"></span>
+                                        </p>                                     
+                                    </div>
+                                           <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/4b7cdb46a0c98a90c2d0cbfc2a7d911c.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">moustache</h2>
+                                                <p class="tm-figure-description">by: rana kashyab.</p>
+                                                <a href="img/4b7cdb46a0c98a90c2d0cbfc2a7d911c.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+                                  
+                                    <div class="grid-item">
+                                        <figure class="effect-bubba">
+                                            <img src="img/36a8f6906d96d54ae9762a0dc6778a3b.jpg" alt="Image" class="img-fluid tm-img">
+                                            <figcaption>
+                                                <h2 class="tm-figure-title">great wave off kanagawa</h2>
+                                                <p class="tm-figure-description">by: katsushika hokusai.</p>
+                                                <a href="img/36a8f6906d96d54ae9762a0dc6778a3b.jpg">View more</a>
+                                            </figcaption>           
+                                        </figure>
+                                    </div>
+
+                                                                                                                              
+                                </div>                                 
+                            </div> <!-- .tm-img-gallery-container -->
+                        </div>         
+                    </div>  
+                </li>
+
+                <!-- Page 4 About -->
+                <li>
+                    <div class="cd-full-width">
+                        <div class="container-fluid js-tm-page-content tm-page-width tm-pad-b" data-page-no="4">
+                            <div class="row tm-white-box-margin-b">
+                                <div class="col-xs-12">
+                                    <div class="tm-flex">
+                                        <div class="tm-bg-white-translucent text-xs-left tm-textbox tm-textbox-padding">
+                                            <h2 class="tm-text-title">About our team</h2>
+                                            <p class="tm-text">Our tem consist of two membER AYUSH and Anshul Aarya.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row tm-white-box-margin-b">
+                                <div class="col-xs-12">
+                                    <div class="tm-flex">
+                                        <div class="tm-bg-white-translucent text-xs-left tm-textbox tm-2-col-textbox-2 tm-textbox-padding">
+                                            <h2 class="tm-text-title">What our page is for?</h2>
+                                            <p class="tm-text">Our page is dedicated to display some of the best artwork to be displayed from around the whole country and around the world . every one can display their art here to the world</p>
+                                        </div>
+                                        <div class="tm-bg-white-translucent text-xs-left tm-textbox tm-2-col-textbox-2 tm-textbox-padding">
+                                            <h2 class="tm-text-title">500+ Submissions</h2>
+                                            <p class="tm-text">there have been good amount of submissions from around the world , but we choose only the best for the page </p>     
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>  
+
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <div class="tm-flex">
+                                        <div class="tm-bg-white-translucent text-xs-left tm-textbox tm-2-col-textbox-2 tm-textbox-padding">
+                                            <h2 class="tm-text-title"></h2>
+                                            <p class="tm-text"></p>
+                                        </div>
+                                        <div class="tm-bg-white-translucent text-xs-left tm-textbox tm-2-col-textbox-2 tm-textbox-padding">
+                                            <h2 class="tm-text-title"></h2>
+                                            <p class="tm-text"></p>     
+                                        </div>
+                                        <div class="tm-bg-white-translucent text-xs-left tm-textbox tm-2-col-textbox-2 tm-textbox-padding">
+                                            <h2 class="tm-text-title"></h2>
+                                            <p class="tm-text"></p>     
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>                        
+                        </div>              
+                    </div> <!-- .cd-full-width -->
+
+                </li>
+
+                <!-- Page 5 Contact Us -->
+                <li>
+                    <div class="cd-full-width">
+                        <div class="container-fluid js-tm-page-content tm-page-pad" data-page-no="5">
+                            <div class="tm-contact-page">                                
+                                <div class="row">
+                                    <div class="col-xs-12">
+                                        <div class="tm-flex tm-contact-container">                                
+                                            <div class="tm-bg-white-translucent text-xs-left tm-textbox tm-2-col-textbox-2 tm-textbox-padding tm-textbox-padding-contact">
+                                                <h2 class="tm-contact-info">Say hello to us!</h2>
+                                                <p class="tm-text">Please contribute to the Gallery your own art work to be displayed so that world could see.</p>                                                
+                                                
+                                                <!-- contact form -->
+                                                <form id="contact-form" action="/api/submit-artwork" method="POST" enctype="multipart/form-data" class="tm-contact-form">
+                                                    <div class="form-group">
+                                                        <input type="text" id="name" name="name" class="form-control rounded-0 border-top-0 border-right-0 border-left-0" placeholder="Your Name" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <input type="email" id="email" name="email" class="form-control rounded-0 border-top-0 border-right-0 border-left-0" placeholder="Your Email" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <input type="text" id="title" name="title" class="form-control rounded-0 border-top-0 border-right-0 border-left-0" placeholder="Artwork Title" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <textarea id="description" name="description" class="form-control rounded-0 border-top-0 border-right-0 border-left-0" rows="4" placeholder="Artwork Description" required></textarea>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <select id="category" name="category" class="form-control rounded-0 border-top-0 border-right-0 border-left-0" required>
+                                                            <option value="">Select Category</option>
+                                                            <option value="Indian">Indian Art</option>
+                                                            <option value="International">International Art</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="image" class="mb-2">Upload Your Artwork Image</label>
+                                                        <input type="file" id="image" name="image" class="form-control-file" accept="image/*" required>
+                                                        <small class="form-text text-muted">Supported formats: JPG, PNG, GIF (Max size: 5MB)</small>
+                                                    </div>
+                                                    <div class="form-group text-right">
+                                                        <button type="submit" class="btn btn-primary tm-btn-submit rounded-0">Submit Artwork</button>
+                                                    </div>
+                                                </form>  
+                                            </div>
+
+                                            <div class="tm-bg-white-translucent text-xs-left tm-textbox tm-2-col-textbox-2 tm-textbox-padding tm-textbox-padding-contact">
+                                                <h2 class="tm-contact-info">794 Old Street 12120, San Francisco, CA</h2>
+                                                <!-- google map goes here -->
+                                                <div id="google-map"></div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>    
+
+                        </div>
+                        
+                    </div> <!-- .cd-full-width -->
+                </li>
+            </ul> <!-- .cd-hero-slider -->
+            
+            <footer class="tm-footer">
+            
+                <div class="tm-social-icons-container text-xs-center">
+                    <a href="#" class="tm-social-link"><i class="fa fa-facebook"></i></a>
+                    <a href="#" class="tm-social-link"><i class="fa fa-google-plus"></i></a>
+                    <a href="#" class="tm-social-link"><i class="fa fa-twitter"></i></a>
+                    <a href="#" class="tm-social-link"><i class="fa fa-behance"></i></a>
+                    <a href="#" class="tm-social-link"><i class="fa fa-linkedin"></i></a>
+                </div>
+                
+                <p class="tm-copyright-text">copyright &copy; : AYUSH </p>
+
+            </footer>
+                    
+        </div> <!-- .cd-hero -->
+        
+
+        <!-- Preloader, https://ihatetomatoes.net/create-custom-preloading-screen/ -->
+        <div id="loader-wrapper">
+            
+            <div id="loader"></div>
+            <div class="loader-section section-left"></div>
+            <div class="loader-section section-right"></div>
+
+        </div>
+        
+        <!-- load JS files -->
+        <script src="js/jquery-1.11.3.min.js"></script>         <!-- jQuery (https://jquery.com/download/) -->
+        <script src="https://www.atlasestateagents.co.uk/javascript/tether.min.js"></script> <!-- Tether for Bootstrap (http://stackoverflow.com/questions/34567939/how-to-fix-the-error-error-bootstrap-tooltips-require-tether-http-github-h) --> 
+        <script src="js/bootstrap.min.js"></script>             <!-- Bootstrap js (v4-alpha.getbootstrap.com/) -->
+        <script src="js/hero-slider-main.js"></script>          <!-- Hero slider (https://codyhouse.co/gem/hero-slider/) -->
+        <script src="js/jquery.magnific-popup.min.js"></script> <!-- Magnific popup (http://dimsemenov.com/plugins/magnific-popup/) -->
+        
+        <script>
+
+            function adjustHeightOfPage(pageNo) {
+
+                var offset = 80;
+                var pageContentHeight = 0;
+
+                var pageType = $('div[data-page-no="' + pageNo + '"]').data("page-type");
+
+                if( pageType != undefined && pageType == "gallery") {
+                    pageContentHeight = $(".cd-hero-slider li:nth-of-type(" + pageNo + ") .tm-img-gallery-container").height();
+                }
+                else {
+                    pageContentHeight = $(".cd-hero-slider li:nth-of-type(" + pageNo + ") .js-tm-page-content").height() + 20;
+                }
+
+                if($(window).width() >= 992) { offset = 120; }
+                else if($(window).width() < 480) { offset = 40; }
+               
+                // Get the page height
+                var totalPageHeight = $('.cd-slider-nav').height()
+                                        + pageContentHeight + offset
+                                        + $('.tm-footer').height();
+
+                // Adjust layout based on page height and window height
+                if(totalPageHeight > $(window).height()) 
+                {
+                    $('.cd-hero-slider').addClass('small-screen');
+                    $('.cd-hero-slider li:nth-of-type(' + pageNo + ')').css("min-height", totalPageHeight + "px");
+                }
+                else 
+                {
+                    $('.cd-hero-slider').removeClass('small-screen');
+                    $('.cd-hero-slider li:nth-of-type(' + pageNo + ')').css("min-height", "100%");
+                }
+            }
+
+            /*
+                Everything is loaded including images.
+            */
+            $(window).load(function(){
+
+                adjustHeightOfPage(1); // Adjust page height
+
+                /* Gallery One pop up
+                -----------------------------------------*/
+                $('.gallery-one').magnificPopup({
+                    delegate: 'a', // child items selector, by clicking on it popup will open
+                    type: 'image',
+                    gallery:{enabled:true}                
+                });
+				
+				/* Gallery Two pop up
+                -----------------------------------------*/
+				$('.gallery-two').magnificPopup({
+                    delegate: 'a',
+                    type: 'image',
+                    gallery:{enabled:true}                
+                });
+
+                /* Gallery Three pop up
+                -----------------------------------------*/
+                $('.gallery-three').magnificPopup({
+                    delegate: 'a',
+                    type: 'image',
+                    gallery:{enabled:true}                
+                });
+
+                /* Collapse menu after click 
+                -----------------------------------------*/
+                $('#tmNavbar a').click(function(){
+                    $('#tmNavbar').collapse('hide');
+
+                    adjustHeightOfPage($(this).data("no")); // Adjust page height       
+                });
+
+                /* Browser resized 
+                -----------------------------------------*/
+                $( window ).resize(function() {
+                    var currentPageNo = $(".cd-hero-slider li.selected .js-tm-page-content").data("page-no");
+                    
+                    // wait 3 seconds
+                    setTimeout(function() {
+                        adjustHeightOfPage( currentPageNo );
+                    }, 1000);
+                    
+                });
+        
+                // Remove preloader (https://ihatetomatoes.net/create-custom-preloading-screen/)
+                $('body').addClass('loaded');
+                           
+            });
+
+            /* Google map
+            ------------------------------------------------*/
+            var map = '';
+            var center;
+
+            function initialize() {
+                var mapOptions = {
+                    zoom: 14,
+                    center: new google.maps.LatLng(37.769725, -122.462154),
+                    scrollwheel: false
+                };
+            
+                map = new google.maps.Map(document.getElementById('google-map'),  mapOptions);
+
+                google.maps.event.addDomListener(map, 'idle', function() {
+                  calculateCenter();
+                });
+            
+                google.maps.event.addDomListener(window, 'resize', function() {
+                  map.setCenter(center);
+                });
+            }
+
+            function calculateCenter() {
+                center = map.getCenter();
+            }
+
+            function loadGoogleMap(){
+                var script = document.createElement('script');
+                script.type = 'text/javascript';
+                script.src = 'https://maps.googleapis.com/maps/api/js?v=3.exp&sensor=false&' + 'callback=initialize';
+                document.body.appendChild(script);
+            }
+        
+            // DOM is ready
+            $(function() {                
+                loadGoogleMap(); // Google Map
+            });
+
+            // Add contact form script
+            document.getElementById('contact-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                
+                try {
+                    const response = await fetch('/api/submit-artwork', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (response.ok) {
+                        alert('Your artwork has been submitted successfully!');
+                        this.reset();
+                    } else {
+                        throw new Error('Submission failed');
+                    }
+                } catch (error) {
+                    alert('Error submitting artwork. Please try again.');
+                    console.error('Error:', error);
+                }
+            });
+
+            // Preview image before upload
+            document.getElementById('image').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                        alert('File size exceeds 5MB limit');
+                        this.value = '';
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const img = new Image();
+                        img.onload = function() {
+                            // You can add image preview logic here if needed
+                        };
+                        img.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+        </script>            
+
+</body>
+</html>

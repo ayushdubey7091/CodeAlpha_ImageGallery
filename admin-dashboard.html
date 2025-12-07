@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Art Gallery</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/templatemo-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .dashboard-container {
+            padding: 20px;
+        }
+        .welcome-message {
+            margin-bottom: 20px;
+        }
+        .stats-card {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .stats-card i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .stats-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .action-card {
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+        .sidebar {
+            background: #2c3e50;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .sidebar .nav-link {
+            color: white;
+            padding: 10px 20px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        .sidebar .nav-link:hover {
+            background: #34495e;
+        }
+        .sidebar .nav-link.active {
+            background: #3498db;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .recent-activity {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar">
+                <h3 class="mb-4">Art Gallery</h3>
+                <nav class="nav flex-column">
+                    <a class="nav-link active" href="#"><i class="fas fa-home"></i> Dashboard</a>
+                    <a class="nav-link" href="#"><i class="fas fa-paint-brush"></i> Artworks</a>
+                    <a class="nav-link" href="#"><i class="fas fa-calendar"></i> Exhibitions</a>
+                    <a class="nav-link" href="#"><i class="fas fa-users"></i> Users</a>
+                    <a class="nav-link" href="#"><i class="fas fa-cog"></i> Settings</a>
+                    <a class="nav-link" href="admin-login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Dashboard Overview</h2>
+                    <div class="user-info">
+                        <span class="me-3">Welcome, Admin</span>
+                        <img src="img/admin-avatar.png" alt="Admin" class="rounded-circle" width="40" height="40">
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <i class="fas fa-paint-brush"></i>
+                            <div class="stats-number">150</div>
+                            <div>Total Artworks</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card" style="background: linear-gradient(45deg, #4CAF50, #388E3C);">
+                            <i class="fas fa-calendar-check"></i>
+                            <div class="stats-number">5</div>
+                            <div>Active Exhibitions</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card" style="background: linear-gradient(45deg, #FFC107, #FFA000);">
+                            <i class="fas fa-users"></i>
+                            <div class="stats-number">1,250</div>
+                            <div>Total Visitors</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card" style="background: linear-gradient(45deg, #F44336, #D32F2F);">
+                            <i class="fas fa-dollar-sign"></i>
+                            <div class="stats-number">$25,000</div>
+                            <div>Monthly Revenue</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Cards -->
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="card action-card">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-plus-circle"></i> Add New Artwork</h5>
+                                <p class="card-text">Upload and add new artworks to the gallery.</p>
+                                <button class="btn btn-primary">Add Artwork</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card action-card">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-calendar-plus"></i> Create Exhibition</h5>
+                                <p class="card-text">Set up a new exhibition or event.</p>
+                                <button class="btn btn-primary">Create Exhibition</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card action-card">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-chart-line"></i> View Analytics</h5>
+                                <p class="card-text">Check gallery statistics and performance.</p>
+                                <button class="btn btn-primary">View Analytics</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="recent-activity">
+                            <h4>Recent Activity</h4>
+                            <div class="list-group">
+                                <a href="#" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">New artwork added: "Sunset Dreams"</h6>
+                                        <small>3 mins ago</small>
+                                    </div>
+                                    <p class="mb-1">Added by John Doe</p>
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">Exhibition "Modern Masters" updated</h6>
+                                        <small>1 hour ago</small>
+                                    </div>
+                                    <p class="mb-1">Updated by Jane Smith</p>
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">New user registration</h6>
+                                        <small>2 hours ago</small>
+                                    </div>
+                                    <p class="mb-1">User: artist123</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/jquery.min.js"></script>
+    <script src="./js/admin-dashboard.js"></script>
+</body>
+</html> 

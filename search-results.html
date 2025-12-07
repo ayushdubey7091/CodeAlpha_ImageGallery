@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Art Gallery</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/templatemo-style.css">
+    <style>
+        .search-container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .search-form {
+            margin-bottom: 30px;
+        }
+        .result-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+        }
+        .result-item:hover {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .result-image {
+            max-width: 200px;
+            height: auto;
+            border-radius: 5px;
+        }
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        .search-header {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .result-type {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <!-- Search Form -->
+        <form class="search-form" action="search-results.html" method="GET" onsubmit="return validateSearch(event)">
+            <div class="input-group">
+                <input type="text" class="form-control" name="q" id="searchQuery" placeholder="Search artworks and exhibitions..." required>
+                <button class="btn btn-primary" type="submit">Search</button>
+            </div>
+        </form>
+
+        <!-- Search Header -->
+        <div id="searchHeader" class="search-header" style="display: none;">
+            <h3>Search Results</h3>
+            <p id="searchQueryText"></p>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Searching...</p>
+        </div>
+
+        <!-- Results Container -->
+        <div id="searchResults"></div>
+    </div>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Validate search input
+        function validateSearch(event) {
+            const searchInput = document.getElementById('searchQuery');
+            if (!searchInput.value.trim()) {
+                event.preventDefault();
+                alert('Please enter a search term');
+                return false;
+            }
+            return true;
+        }
+
+        // Show loading indicator
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('searchResults').innerHTML = '';
+        }
+
+        // Hide loading indicator
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        // Format search results
+        function formatResults(results) {
+            if (results.length === 0) {
+                return `
+                    <div class="no-results">
+                        <h3>No results found</h3>
+                        <p>Try different keywords or browse our collection</p>
+                    </div>
+                `;
+            }
+
+            return results.map(result => {
+                if (result.type === 'artwork') {
+                    return `
+                        <div class="result-item">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <img src="${result.imageUrl || 'img/placeholder.jpg'}" alt="${result.title}" class="result-image">
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="result-type">Artwork</div>
+                                    <h4>${result.title}</h4>
+                                    <p>${result.description || 'No description available'}</p>
+                                    <a href="artwork.html?id=${result.id}" class="btn btn-outline-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="result-item">
+                            <div class="result-type">Exhibition</div>
+                            <h4>${result.title}</h4>
+                            <p>${result.description || 'No description available'}</p>
+                            <a href="exhibition.html?id=${result.id}" class="btn btn-outline-primary">View Exhibition</a>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        // Perform search
+        function performSearch(query) {
+            showLoading();
+            
+            fetch(`search?q=${encodeURIComponent(query)}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Search failed');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    hideLoading();
+                    
+                    // Update search header
+                    const searchHeader = document.getElementById('searchHeader');
+                    const searchQueryText = document.getElementById('searchQueryText');
+                    searchHeader.style.display = 'block';
+                    searchQueryText.textContent = `Showing results for "${query}"`;
+                    
+                    // Update results
+                    document.getElementById('searchResults').innerHTML = formatResults(data.results);
+                })
+                .catch(error => {
+                    hideLoading();
+                    console.error('Search failed:', error);
+                    document.getElementById('searchResults').innerHTML = `
+                        <div class="alert alert-danger">
+                            An error occurred while searching. Please try again.
+                        </div>
+                    `;
+                });
+        }
+
+        // Initialize search when document is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('q');
+            
+            if (query) {
+                document.getElementById('searchQuery').value = query;
+                performSearch(query);
+            }
+        });
+    </script>
+</body>
+</html> 
